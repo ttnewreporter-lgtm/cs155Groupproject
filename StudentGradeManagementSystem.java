@@ -1,0 +1,65 @@
+package CS155;
+
+import java.util.Scanner;
+
+public class StudentGradeManagementSystem
+{
+
+    // set the maximum students we can store to 50
+    static final int MAX_STUDENTS = 50;
+
+    // the name and grade as two matching lists at same position which belongs to the same student
+    static String[] studentNames = new String[MAX_STUDENTS];
+    static int[] studentGrades = new int[MAX_STUDENTS];
+
+    // how many students have been added so far, set it to 0 at first.
+    static int totalStudents = 0;
+
+    // to read what the user types
+    static Scanner keyboard = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        System.out.println("Welcome to Student Grade Management System");
+        int menuChoice;
+
+        //keep on showing menu until user press exit
+        do {
+            showMenu();
+            menuChoice = askForNumber("Enter your choice: ");
+
+            switch (menuChoice) {
+                case 6:
+                    System.out.println("Thanks for using the system. Goodbye!");
+                    break;
+                default:
+                    System.out.println("That's not on the menu. Please pick 1 to 6.");
+            }
+        } while (menuChoice != 6);
+    }
+
+    // display the menu options
+    static void showMenu() {
+        System.out.println();
+        System.out.println("1. Add Student and Grade");
+        System.out.println("2. Display All Students and Grades");
+        System.out.println("3. Find a Student's Grade");
+        System.out.println("4. Calculate Class Average");
+        System.out.println("5. Find Highest and Lowest Grades");
+        System.out.println("6. Exit");
+    }
+
+    // ask until the user types a whole number, so typing letters won't crash the program
+   
+    static int askForNumber(String question) {
+        while (true) {
+            System.out.print(question);
+            String typedText = keyboard.nextLine().trim(); // trim removes extra spaces
+
+            try {
+                return Integer.parseInt(typedText); // turn the text into a number
+            } catch (NumberFormatException error) {
+                System.out.println("Oops! Please type a whole number.");
+            }
+        }
+    }
+}
