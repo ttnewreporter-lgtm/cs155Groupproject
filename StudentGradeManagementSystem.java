@@ -1,4 +1,4 @@
-package CS155;
+package studentgrade;
 
 import java.util.Scanner;
 
@@ -25,7 +25,7 @@ public class StudentGradeManagementSystem
         //keep on showing menu until user press exit
         do {
             showMenu();
-            menuChoice = askForNumber("Enter your choice: ");
+            menuChoice = askForNumber("Enter one of the numbers above as your choice: ");
 
             switch (menuChoice) {
                 case 6:
@@ -60,6 +60,30 @@ public class StudentGradeManagementSystem
             } catch (NumberFormatException error) {
                 System.out.println("Oops! Please type a whole number.");
             }
+        }
+    }
+    // ask until the name isn't blank
+    static String askForName() {
+        while (true) {
+            System.out.print("Enter student name: ");
+            String name = keyboard.nextLine().trim();
+
+            if (!name.isEmpty()) {
+                return name;
+            }
+            System.out.println("The name can't be blank. Please try again.");
+        }
+    }
+
+    // ask until the grade is between 0 and 100
+    static int askForGrade() {
+        while (true) {
+            int grade = askForNumber("Enter student grade: ");
+
+            if (grade >= 0 && grade <= 100) {
+                return grade;
+            }
+            System.out.println("Invalid grade! Please enter a value between 0 and 100.");
         }
     }
 }
